@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Logo Creator App</title>
+
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <style>
+    body{
+      background:#111;
+      color:white;
+      font-family:Arial;
+      padding:20px;
+      text-align:center;
+    }
+    input,button{
+      padding:10px;
+      margin:8px;
+      border-radius:8px;
+      border:none;
+    }
+    button{
+      background:#ffb300;
+      color:#000;
+      font-weight:bold;
+      cursor:pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Logo Creator</h1>
+<p>Buat Logo - Search - Edit</p>
+
+<input type="text" id="logoText" placeholder="Masukkan teks logo">
+<button onclick="generateLogo()">Buat Logo</button>
+
+<div id="preview"></div>
+
+<script>
+  function generateLogo(){
+    const text = document.getElementById('logoText').value;
+    document.getElementById('preview').innerHTML = `
+      <h2 style="color:#ffb300">${text}</h2>
+      <p>Logo berhasil dibuat!</p>
+    `;
+  }
+
+  // Register Service Worker
+  if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('service-worker.js');
+  }
+</script>
+
+</body>
+</html>
